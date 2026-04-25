@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Stationery Store</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background: #f5f5f5;
+    }
+
+    header {
+      background: #4CAF50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .products {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .product {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 10px;
+      width: 200px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    button {
+      background: green;
+      color: white;
+      padding: 8px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #cart {
+      background: white;
+      margin: 20px;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      background: #222;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>📚 My Stationery Store</h1>
+  <p>Best Deals for Students ✏️</p>
+</header>
+
+<div class="products">
+
+  <div class="product">
+    <h3>Notebook</h3>
+    <p>₹50</p>
+    <button onclick="addToCart('Notebook',50)">Add to Cart</button>
+  </div>
+
+  <div class="product">
+    <h3>Pen Pack</h3>
+    <p>₹30</p>
+    <button onclick="addToCart('Pen Pack',30)">Add to Cart</button>
+  </div>
+
+  <div class="product">
+    <h3>Drawing Kit</h3>
+    <p>₹120</p>
+    <button onclick="addToCart('Drawing Kit',120)">Add to Cart</button>
+  </div>
+
+</div>
+
+<div id="cart">
+  <h2>🛒 Cart</h2>
+  <ul id="cartItems"></ul>
+  <h3>Total: ₹<span id="total">0</span></h3>
+
+  <button onclick="checkout()">Proceed to Checkout</button>
+  <p style="color:red;">Minimum order ₹199 required</p>
+</div>
+
+<footer>
+  <p>Contact us on WhatsApp: 9327951606</p>
+</footer>
+
+<script>
+let total = 0;
+
+function addToCart(name, price) {
+  let list = document.getElementById("cartItems");
+  let item = document.createElement("li");
+  item.innerText = name + " - ₹" + price;
+  list.appendChild(item);
+
+  total += price;
+  document.getElementById("total").innerText = total;
+}
+
+function checkout() {
+  if (total < 199) {
+    alert("Minimum order ₹199 hona chahiye 😅");
+  } else {
+    alert("Order placed successfully ✅");
+  }
+}
+</script>
+
+</body>
+</html>
